@@ -1,0 +1,43 @@
+<div class="card client-stats-card">
+    <div class="card-body">
+      <h5 class="card-title">Statistici despre clienți</h5>
+      <ng-container *ngIf="(stats$ | async) as s">
+        <p class="card-subtitle mb-4">New Clients vs. Returning Clients</p>
+  
+        <!-- două coloane egale pentru procente -->
+        <div class="row mb-3 d-flex justify-content-space-between">
+          <div class="col text-center">
+            <div class="percent text-warning">{{ s.percentNewClients }}%</div>
+            <div class="label label-new">New Clients</div>
+          </div>
+          <div class="col text-center">
+            <div class="percent text-primary">{{ s.percentReturningClients }}%</div>
+            <div class="label label-returning">Returning Clients</div>
+          </div>
+        </div>
+  
+        <!-- text schimbare -->
+        <div class="change-text text-center mb-4"
+             [ngClass]="{'text-success': s.returningClientsChangePct >= 0,
+                         'text-danger': s.returningClientsChangePct < 0}">
+         <i class="fa-solid"
+             [ngClass]="s.returningClientsChangePct >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down'">
+          </i>
+          An {{ s.returningClientsChangePct }}% increase in returning clients compared to last month
+        </div>
+  
+        <!-- cifre absolute în două coloane -->
+        <div class="row stats-numbers">
+          <div class="col text-center">
+            <div class="number">{{ s.newClients }}</div>
+            <div class="label">Clienți noi</div>
+          </div>
+          <div class="col text-center">
+            <div class="number">{{ s.returningClients }}</div>
+            <div class="label">Clienți recurenți</div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  

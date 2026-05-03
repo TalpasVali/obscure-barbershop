@@ -1,0 +1,76 @@
+<div class="p-3">
+    <h5 class="modal-title">Add New Image</h5>
+    <hr />
+  
+    <form [formGroup]="form">
+      <!-- Select pentru Barber -->
+      <div class="mb-3">
+        <label class="form-label">Barber</label>
+        <select class="form-select" formControlName="barber">
+          <option value="" disabled>Selectează frizerul</option>
+          <ng-container *ngIf="barbers$ | async as barbers">
+            <option *ngFor="let b of barbers" [value]="b._id">{{ b.name }}</option>
+          </ng-container>
+        </select>
+      </div>
+  
+      <!-- Select pentru Service Type -->
+      <div class="mb-3">
+        <label class="form-label">Service Type</label>
+        <select class="form-select" formControlName="serviceType">
+          <option value="" disabled>Selectează serviciul</option>
+          <ng-container *ngIf="services$ | async as services">
+            <option *ngFor="let s of services" [value]="s._id">{{ s.name }}</option>
+          </ng-container>
+        </select>
+      </div>
+  
+      <!-- Tags -->
+      <div class="mb-3">
+        <input
+          type="text"
+          class="form-control"
+          formControlName="tags"
+          placeholder="Tags (comma separated)"
+        />
+      </div>
+  
+      <!-- File & Preview -->
+      <div class="form-group d-flex align-items-center gap-3 mb-3">
+        <div class="preview-picture">
+          <img
+            [src]="previewUrl || '/assets/placeholder.svg'"
+            alt="Preview"
+            class="rounded-circle"
+            width="60"
+            height="60"
+          />
+        </div>
+        <div>
+          <label class="btn btn-outline-secondary mb-0">
+            <i class="fas fa-upload"></i> Upload Image
+            <input
+              type="file"
+              accept="image/*"
+              hidden
+              (change)="onFileSelected($event)"
+            />
+          </label>
+        </div>
+      </div>
+    </form>
+  
+    <hr class="mt-4" />
+  
+    <div class="d-flex justify-content-end gap-2">
+      <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      <button
+        class="btn btn-primary"
+        (click)="submit()"
+        [disabled]="form.invalid"
+      >
+        Add Image
+      </button>
+    </div>
+  </div>
+  

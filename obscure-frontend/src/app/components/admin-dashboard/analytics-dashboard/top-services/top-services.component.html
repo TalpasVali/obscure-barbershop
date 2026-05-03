@@ -1,0 +1,41 @@
+<div class="card top-services mt-2" *ngIf="services$ | async as services">
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="card-body">
+      <h5 class="card-title">Top Services</h5>
+        <p class="card-subtitle text-muted">Most Requested Services (by Appointment Volume)</p>
+
+      <div class="row gx-3 mt-4">
+        <div class="col-12 col-md-4" *ngFor="let service of services; let i = index">
+          <div class="stats-card podium-card" [ngClass]="'place-' + (i+1)">
+            <div class="card-body position-relative">
+              <div class="d-flex justify-content-between align-items-center">
+                <h6 class="card-title">{{ service.serviceName }}</h6>
+      
+                <!-- iconă diferită în funcție de loc -->
+                <ng-container [ngSwitch]="i">
+                  <i *ngSwitchCase="0" class="fa-solid fa-trophy top-icon gold"></i>
+                  <i *ngSwitchCase="1" class="fa-solid fa-medal top-icon silver"></i>
+                  <i *ngSwitchCase="2" class="fa-solid fa-medal top-icon bronze"></i>
+                  <i *ngSwitchDefault class="fa-solid fa-star top-icon"></i>
+                </ng-container>
+              </div>
+      
+              <h3 class="stat-value">
+                Appointments: <span>{{ service.count }}</span>
+              </h3>
+      
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="stat-subtitle">
+                  Revenue: <span>{{ service.revenue | currency:'USD':'symbol':'1.0-0' }}</span>
+                </p>
+                <p class="stat-subtitle">
+                  Procent: <span>{{ service.revenuePct }}%</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

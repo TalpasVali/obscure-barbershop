@@ -1,0 +1,405 @@
+.user-details-container {
+  font-family: "limelight", "DM sans";
+  background-color: #363640;
+
+  .user-details-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("/assets/image11.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 60vh;
+    text-align: center;
+
+    h1 {
+      position: absolute;
+      left: 300px;
+      bottom: 45%;
+      font-size: 3rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .icon {
+      position: absolute;
+      bottom: 30%;
+      opacity: 0;
+      transform: translateX(-50px);
+      animation: slideInLeft 1s forwards;
+      animation-delay: 0.5s;
+      width: 200px;
+      height: 200px;
+      margin-top: 1rem;
+    }
+
+    @keyframes slideInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+
+  /* Stiluri de bază; ajustează după preferințe */
+  #wrapper {
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    border-right: 1px solid #e0e0e0;
+  }
+
+  .sidebar .nav-link {
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+  }
+  .active {
+    background-color: gold;
+    border-radius: 4px;
+  }
+
+  /* CONȚINUT */
+  .page-content {
+    flex: 1;
+    padding: 20px;
+
+    .gradient-header {
+      height: 100px;
+      background: linear-gradient(135deg, gold, #bba53d);
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+  }
+
+  /* Bara de sus */
+  .top-bar {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+
+    h2 {
+      color: gold;
+    }
+
+    small {
+      color: white;
+    }
+  }
+
+  /* Card profil */
+
+  .profile-card {
+    background-color: transparent;
+    border: 3px solid #bba53d;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top: 0;
+
+    .form-control {
+      background-color: transparent;
+      color: white;
+    }
+    .editing {
+      box-shadow: 2px 2px 8px 1px #bba53d;
+    }
+
+    h4 {
+      color: gold;
+    }
+
+    small {
+      color: white;
+    }
+  }
+
+  .profile-card img {
+    object-fit: cover;
+  }
+
+  /* Ajustări formular */
+  .form-label {
+    font-weight: 500;
+  }
+
+  label {
+    color: white;
+  }
+
+  .preference {
+    h1 {
+      color: gold;
+    }
+
+    .cards-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(680px, 2fr));
+      gap: 1.5rem;
+      margin: 1rem;
+      // Poți ajusta după preferințe
+    }
+
+    // Card universal
+    .info-card {
+      border: 1px solid white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      // justify-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+      small {
+        color: white;
+        font-size: 1rem;
+      }
+
+      h4 {
+        color: #bba53d;
+        font-size: 2rem;
+      }
+
+      p {
+        color: #bba53d;
+      }
+
+      .stats {
+        .stats-value {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: white;
+        }
+      }
+
+      .card-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+
+        i {
+          font-size: 1.2rem;
+          color: #bba53d;
+        }
+      }
+
+      .card-content {
+        font-size: 0.95rem;
+        color: #333;
+
+        .barber-avatar {
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .service-icon {
+          width: 50px;
+          height: 50px;
+          background-color: #bba53d;
+          color: white;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          img {
+            width: 80%;
+            height: 80%;
+            object-fit: cover;
+          }
+        }
+      }
+    }
+  }
+
+  /* Exemplu de stiluri SCSS pentru tabelul customizat */
+
+  .appointments-table {
+    .table-custom {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      background: transparent;
+      color: #fff; // text alb
+
+
+      thead {
+        background-color: transparent;
+
+        tr {
+          th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 500;
+            border-bottom: 2px solid #bba53d; // linie de separare în culoarea dorită
+          }
+        }
+      }
+
+      tbody {
+        tr {
+          &:hover {
+            background-color: rgba(
+              187,
+              165,
+              61,
+              0.2
+            ); // hover cu un efect ușor gold
+          }
+
+          td {
+            padding: 12px;
+            vertical-align: middle;
+            border-bottom: 1px solid #bba53d; // separare între celule
+            position: relative;
+            justify-items: start;
+
+            // Stil pentru imaginile din celulă
+            img {
+              width: 50px;
+              height: 50px;
+              border-radius: 4px;
+              margin-right: 8px;
+            }
+
+            .badge-success {
+              background-color: #bba53d;
+            }
+
+            .badge-disabled {
+              background-color: grey;
+              color: #fff;
+            }
+
+            .star-moved {
+              transform: translateY(-15px)();
+              transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+
+            .star-wrapper {
+              
+
+              a {
+                font-size: 1em;
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.5s;
+                margin-right: 4px;
+
+                &:hover {
+                  color: gold;
+                  transform: scale(1.3);
+                }
+              }
+              .selected {
+                color: gold;
+              }
+            }
+
+            .review-label{
+              transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+
+            .label-hidden {
+              transform: translateY(-20px);
+              opacity: 0;
+            }
+
+
+            .comment-container {
+              display: flex;
+              opacity: 0;
+              transform: translateY(50px);
+              transition: opacity 300ms ease-out, transform 300ms ease-out;
+            
+              &.visible {
+                opacity: 1;
+                transform: translateY(0);
+              }
+              
+              input {
+                margin-right: 10px;
+                padding: 8px;
+                border: 1px solid #bba53d;
+                border-radius: 4px;
+                background-color: transparent;
+                color: white;
+                font-size: 1rem;
+                
+                // Opțional: schimba stilul când input-ul este focusat
+                &:focus {
+                  outline: none;
+                  border-color: gold;
+                  box-shadow: 0 0 5px rgba(187, 165, 61, 0.5);
+                }
+              }
+              
+              button {
+                padding: 8px 12px;
+                border: none;
+                background-color: #bba53d;
+                color: white;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: background-color 200ms;
+                
+                &:hover {
+                  background-color: gold;
+                }
+              }
+            }
+
+            .review-confirmation {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              background-color: #bba53d;
+              color: white;
+              padding: 10px 20px;
+              border-radius: 4px;
+              text-align: center;
+              animation: slideDown 0.5s ease-out;
+            }
+            
+            @keyframes slideDown {
+              from {
+                transform: translateY(-20px);
+                opacity: 0;
+              }
+              to {
+                transform: translateY(0);
+                opacity: 1;
+              }
+            }
+            
+            @keyframes fadeOut {
+              from {
+                opacity: 1;
+              }
+              to {
+                opacity: 0;
+              }
+            }
+            
+            .checkmark {
+              font-size: 1.5rem;
+            }
+          }
+        }
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+    }
+  }
+}

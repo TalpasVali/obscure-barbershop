@@ -1,0 +1,17 @@
+<div class="calendar-controls">
+    <button (click)="prevMonth()">← Luna anterioară</button>
+    <div>{{ monthNames[currentMonth] }} {{ currentYear }}</div>
+    <button (click)="nextMonth()">Luna următoare →</button>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="day-header" *ngFor="let d of dayNames">{{ d }}</div>
+    
+    <!-- Afișăm fiecare săptămână, fiecare zi -->
+    <div class="day-cell"
+         *ngFor="let day of calendarDays"
+         [class.other-month]="day.inCurrentMonth === false"
+         (click)="selectDate(day)">
+      {{ day.date | date:'d' }}
+    </div>
+  </div>

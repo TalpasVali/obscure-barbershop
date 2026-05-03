@@ -1,0 +1,58 @@
+<div class="chart-conainer" *ngIf="chartData$ | async as chartData">
+    <h4 class="mb-0">Charts and Statistics</h4>
+
+    <main class="main-content flex-grow-1 p-4">
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <app-dynamic-chart 
+                            [chartData]="chartData"
+                            [chartType]="'line'"
+                            xAxisLabel="Date"
+                            yAxisLabel="Client"
+                            chartLabel="Client"
+                            >
+
+                        </app-dynamic-chart>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <app-dynamic-chart 
+                        [chartData]="topServicesDataToChart"
+                        [chartType]="'doughnut'"
+                        xAxisLabel="Date"
+                        yAxisLabel="Client"
+                        chartLabel="Client"
+                        ></app-dynamic-chart>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <app-dynamic-chart 
+                        [chartData]="chartData"
+                        [chartType]="'doughnut'"
+                        xAxisLabel="Date"
+                        yAxisLabel="Client"
+                        chartLabel="Client"
+                        ></app-dynamic-chart>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <app-dynamic-chart 
+                        [chartData]="chartData"
+                        [chartType]="'bar'"
+                        xAxisLabel="Date"
+                        yAxisLabel="Client"
+                        chartLabel="Client"
+                        ></app-dynamic-chart>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

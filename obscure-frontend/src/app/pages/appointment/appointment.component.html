@@ -1,0 +1,247 @@
+<div class="appointment-container">
+  <div class="appointment-header">
+    <h1>Appointment</h1>
+    <img src="/assets/icon5.png" class="icon" alt="" />
+  </div>
+
+  <section class="select-service container py-5">
+    <h2 class="section-title">01. Select Service</h2>
+    <form [formGroup]="appointmentForm">
+      <div class="service-list">
+        <div
+          *ngFor="let service of services$ | async"
+          class="service-item row py-3 px-3 border-bottom"
+          [ngClass]="{
+            'bg-highlight rounded': selectedService?.value === service
+          }"
+          (click)="selectedService?.setValue(service)"
+          style="cursor: pointer"
+        >
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <h5 class="mb-1">{{ service.name }}</h5>
+              <p class="mb-1 small">{{ service.description }}</p>
+              <small>{{ service.duration }} min</small>
+            </div>
+            <div class="fw-bold col-md-2 text-center" style="color: white">
+              ${{ service.price }}
+            </div>
+            <!-- enum cu type -->
+            <div class="col-md-4 d-flex justify-content-end">
+              <span
+                class="luxury-tag"
+                [ngClass]="{
+                  'essentials-tag': service.type === 'Essentials',
+                  'signature-tag': service.type === 'Signature',
+                  'connoisseur-tag': service.type === 'Connoisseur'
+                }"
+              >
+                {{ service.type | titlecase }}
+              </span>
+            </div>
+          </div>
+
+          <input
+            type="radio"
+            [value]="service"
+            formControlName="selectedService"
+            hidden
+          />
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <div class="container py-5" [formGroup]="appointmentForm">
+    <h4 class="section-title">02. Select Master</h4>
+    <div class="row my-4">
+      <div
+        class="col-md-3"
+        *ngFor="let barber of barbers$ | async"
+        (click)="appointmentForm.get('selectedBarber')?.setValue(barber)"
+        [ngClass]="{
+          selected:
+            appointmentForm.get('selectedBarber')?.value?.name === barber.name
+        }"
+        role="button"
+      >
+        <div
+          class="card text-center barber-card my-4"
+          [ngClass]="{
+            highlighted:
+              appointmentForm.get('selectedBarber')?.value?.name === barber.name
+          }"
+        >
+          <img
+            [src]="barber.imageUrl"
+            class="card-img-top"
+            alt="Barber image"
+          />
+          <div class="card-body">
+            <p class="small">{{ barber.managementRole }}</p>
+            <h6>{{ barber.name }}</h6>
+            <div class="rating">
+              <div class="stars">
+                <ng-container *ngFor="let star of stars; let i = index">
+                  <ng-container
+                    [ngSwitch]="getStarType(i, barber.averageRating)"
+                  >
+                    <i *ngSwitchCase="'full'" class="star filled">★</i>
+                    <i *ngSwitchCase="'half'" class="star half">★</i>
+                    <i *ngSwitchDefault class="star">★</i>
+                  </ng-container>
+                </ng-container>
+              </div>
+              <span class="reviews" *ngIf="barber.reviewCount"
+                >({{ barber.reviewCount }} reviews)</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h4 class="section-title">03. Select Date</h4>
+          <div class="calendar-container">
+            <div class="calendar-header">
+              <button (click)="prevMonth()" class="nav-button">&larr;</button>
+              <div class="month-year">{{ monthName }} {{ currentYear }}</div>
+              <button (click)="nextMonth()" class="nav-button">&rarr;</button>
+            </div>
+            <div class="day-names">
+              <div *ngFor="let dayName of dayNames" class="day-name">
+                {{ dayName }}
+              </div>
+            </div>
+            <div class="days-grid">
+              <div
+                *ngFor="let day of calendarDays"
+                class="day-box"
+                [ngClass]="{
+                  'current-month': day.isCurrentMonth,
+                  'selected-day': isSelectedDay(day),
+                  'disabled-day': day.isPast,
+                  'today-day': day.isToday
+                }"
+                (click)="onDaySelected(day)"
+              >
+                <span class="day-cell disabled" [ngClass]="{'disabled-day': day.isPast}" *ngIf="day.date !== 0">{{
+                  day.date
+                }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coloana 2: Select Time -->
+        <div class="col-md-6" *ngIf="times$ | async">
+          <h4 class="section-title">04. Select Time</h4>
+          <div class="row mt-3">
+            <div
+              class="col-6 col-sm-4 col-md-3 mb-2"
+              *ngFor="let time of times$ | async"
+            >
+              <button
+                class="btn btn-outline-dark w-100"
+                [ngClass]="{
+                  'active-time':
+                    appointmentForm.get('selectedTime')?.value === time
+                }"
+                (click)="appointmentForm.get('selectedTime')?.setValue(time)"
+              >
+                {{ time }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container my-5 personal-info-wrapper">
+      <!-- Titlu secțiune -->
+      <h5 class="mb-4">05. Personal Information</h5>
+
+      <!-- Formular -->
+      <form>
+        <div class="row mb-3">
+          <!-- Nume -->
+          <div class="col-md-4 mb-3 mb-md-0">
+            <label for="name" class="form-label">Your Name</label>
+            <input
+              formControlName="name"
+              type="text"
+              class="form-control"
+              id="name"
+              placeholder="Your Name"
+              required
+            />
+          </div>
+
+          <!-- Telefon -->
+          <div class="col-md-4 mb-3 mb-md-0">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input
+              formControlName="phone"
+              type="text"
+              class="form-control"
+              id="phone"
+              placeholder="Phone Number"
+              required
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-4">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              formControlName="email"
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="me@domain.com"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Checkbox Politici -->
+        <div class="form-check mb-4">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            value=""
+            id="policyCheck"
+            required
+          />
+          <label class="form-check-label" for="policyCheck">
+            I agree to Cropper's cancellation/no-show policy and late arrival
+            terms
+          </label>
+        </div>
+
+        <!-- Total și butonul de trimitere -->
+        <div class="d-flex justify-content-between align-items-center">
+          <div
+            class="fs-5 fw-bold"
+            style="color: gold"
+            *ngIf="appointmentForm.get('selectedService')?.value"
+          >
+            Total:
+            <span class="ml-5">{{
+              appointmentForm.get("selectedService")?.value.price
+                | currency : "USD"
+            }}</span>
+          </div>
+          <button
+            (click)="makeAppointment()"
+            class="btn btn-warning btn-lg mt-3"
+          >
+            Make an Appointment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

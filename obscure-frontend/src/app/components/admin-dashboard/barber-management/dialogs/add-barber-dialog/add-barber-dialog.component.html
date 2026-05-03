@@ -1,0 +1,104 @@
+<div class="p-3">
+  <h5 class="modal-title">{{ isEditing? 'Edit Barber' : 'Add New Barber'}}</h5>
+  <hr />
+
+  <form [formGroup]="form">
+    <div class="mb-3">
+      <input
+        type="text"
+        class="form-control"
+        formControlName="name"
+        placeholder="Full Name"
+      />
+    </div>
+
+    <div class="mb-3">
+      <input
+        type="email"
+        class="form-control"
+        formControlName="email"
+        placeholder="Email"
+      />
+    </div>
+
+    <div class="mb-3">
+      <input
+        type="password"
+        class="form-control"
+        formControlName="password"
+        placeholder="Password"
+      />
+    </div>
+
+    <div *ngIf="isEditing">
+      <div class="mb-3">
+        <input
+          type="password"
+          class="form-control"
+          formControlName="newPassword"
+          placeholder="New Password"
+        />
+      </div>
+      <div class="mb-3">
+        <input
+          type="password"
+          class="form-control"
+          formControlName="confirmPassword"
+          placeholder="Confirm Password"
+        />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <input
+        type="phone"
+        class="form-control"
+        formControlName="phone"
+        placeholder="Phone"
+      />
+    </div>
+    <div class="mb-3">
+      <input
+        type="Description"
+        class="form-control"
+        formControlName="managementRole"
+        placeholder="Description"
+      />
+    </div>
+
+    <div class="form-group d-flex align-items-center gap-3">
+      <div class="profile-picture">
+        <img
+          [src]="previewUrl || '/assets/avatarIcon.png'"
+          alt="Profile Picture"
+          class="rounded-circle"
+        />
+      </div>
+
+      <div>
+        <label class="btn btn-outline-secondary">
+          <i class="fa fa-upload"></i> Upload
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            hidden
+          />
+        </label>
+      </div>
+    </div>
+  </form>
+
+  <hr class="mt-4" />
+
+  <div class="d-flex justify-content-end gap-2">
+    <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    <button
+      class="btn btn-primary"
+      (click)="submit()"
+      [disabled]="form.invalid"
+    >
+      {{isEditing ? 'Edit Barber' : 'Add Barber'}}
+    </button>
+  </div>
+</div>

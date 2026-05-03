@@ -1,0 +1,24 @@
+// Clase pentru fxLayout (direcția flex)
+@each $name, $value in $flex-directions {
+    .fxLayout-#{$name} {
+      display: flex;
+      flex-direction: $value;
+    }
+  }
+  
+  // Clase pentru fxLayoutAlign (alinieri)
+  @each $main, $main-value in $justify-alignments {
+    @each $cross, $cross-value in $cross-alignments {
+      .fxLayoutAlign-#{$main}-#{$cross} {
+        justify-content: $main-value;
+        align-items: $cross-value;
+      }
+    }
+  }
+  
+  // Clase suplimentare pentru align-content (pentru mai multe rânduri/coloane)
+  @each $cross, $cross-value in $cross-alignments {
+    .fxLayoutAlign-content-#{$cross} {
+      align-content: $cross-value;
+    }
+  }

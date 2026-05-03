@@ -1,0 +1,137 @@
+<!-- about.component.html -->
+<div class="about-page">
+  <div class="hero-section">
+    <h1>About Obscure</h1>
+    <img src="/assets/icon4.png" alt="Clipper Icon" class="clipper-icon" />
+  </div>
+
+  <div class="container my-5">
+    <div class="text-section text-center mb-4">
+      <h2 class="fw-bold d-flex align-items-start">
+        From Classic Tapers <br />
+        to Modern Fades
+      </h2>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-12">
+        <img
+          src="assets/image10.jpg"
+          class="img-fluid w-100"
+          style="height: 486px; width: 1264px"
+          alt="Stats Image"
+        />
+      </div>
+    </div>
+
+    <div class="row text-center mb-5 stats-section">
+      <div class="col-md-4">
+        <h3 class="display-6 fw-bold d-flex align-items-start">15+</h3>
+        <p>
+          For the past decade, Cropper has upheld a passion for preserving the
+          timeless art of male grooming
+        </p>
+      </div>
+      <div class="col-md-4">
+        <h3 class="display-6 fw-bold d-flex align-items-start">6+</h3>
+        <p>
+          Cropper’s master barbers curate looks that seamlessly blend timeless
+          style with a contemporary aesthetic
+        </p>
+      </div>
+      <div class="col-md-4">
+        <h3 class="display-6 fw-bold d-flex align-items-start">4K</h3>
+        <p>
+          Our master barbers craft personalized looks for distinguished
+          gentlemen across industries who demand impeccable grooming
+        </p>
+      </div>
+    </div>
+
+    <div class="row align-items-start mb-5">
+      <div class="col-md-6">
+        <img
+          src="assets/image8.jpg"
+          style="height: 615px; width: 578px"
+          class="img-fluid"
+          alt="Service Image"
+        />
+      </div>
+      <div class="col-md-6 mx-auto">
+        <h2 class="fw-bold mb-4" style="color: gold; font-size: 3rem">
+          From Classic Tapers <br />
+          to Modern Fades
+        </h2>
+        <div class="row">
+          <div class="col-sm-6 mb-3 service-block">
+            <img src="/assets/icon2.png" alt="" />
+            <h6>Haircuts & Hairstyling</h6>
+            <p>
+              Enim eu turpis egestas pretium aenean pharetra. Sit amet nulla
+              facilisi
+            </p>
+          </div>
+          <div class="col-sm-6 mb-3 service-block">
+            <img src="/assets/icon.png" alt="" />
+            <h6>Men’s Coloring Services</h6>
+            <p>Dictum at tempor ullamcorper. Sapien faucibus et molestie</p>
+          </div>
+          <div class="col-sm-6 mb-3 service-block">
+            <img src="/assets/icon3.png" alt="" />
+            <h6>Hot Towel Straight</h6>
+            <p>
+              Mauris aenean vel elit scelerisque pellentesque pulvinar lectus
+              duis
+            </p>
+          </div>
+          <div class="col-sm-6 mb-3 service-block">
+            <img src="/assets/icon1.png" alt="" />
+            <h6>Beard Trims & Grooming</h6>
+            <p>
+              Aliquet enim tortor at auctor urna nunc. Placerat orci nulla
+              pellentesque
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Un fel de carousel cu toti barberi si cu review si imagini -->
+    <div class="carousel-wrapper" #carouselSection>
+      <h2 class="text-center mb-5">Step Inside the Cropper Experience</h2>
+
+      <div
+        class="carousel-container d-flex justify-content-center gap-4 flex-wrap"
+      >
+        <div
+          class="barber-card"
+          *ngFor="let barber of visibleBarbers$ | async; let i = index"
+          [ngClass]="{
+            left: i === 0,
+            middle: i === 1,
+            right: i === 2,
+            'in-view': inView && !animating,
+            'lux-slide-left': animating && slideDirection === 'left',
+            'lux-slide-right': animating && slideDirection === 'right'
+          }"
+        >
+          <img [src]="barber.imageUrl" [alt]="barber.name" class="barber-img" />
+
+          <div class="barber-info text-center">
+            <small *ngIf="barber.role">{{ barber.managementRole }}</small>
+            <h5>{{ barber.name }}</h5>
+          </div>
+        </div>
+
+        <div class="text-center mb-5">
+          <button class="btn btn-outline-dark mx-2" (click)="prev()">
+            &#8592; Prev
+          </button>
+          <button class="btn btn-outline-dark mx-2" (click)="next()">
+            Next &#8594;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

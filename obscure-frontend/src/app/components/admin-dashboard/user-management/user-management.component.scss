@@ -1,0 +1,26 @@
+.edit-icon {
+    color: blue;
+    cursor: pointer;
+    
+
+    &:hover {
+        color: lighten($color: blue, $amount: 20%);
+        transform: scale(1.1);
+        transition: transform 0.3s ease-in-out;
+    }
+}
+
+.delete-icon {
+    color: red;
+    cursor: pointer;
+
+    &:hover {
+        color: lighten($color: red, $amount: 20%);
+        transform: scale(1.1);
+        transition: transform 0.3s ease-in-out;
+    }
+}
+
+i {
+    font-size: 20px;
+}

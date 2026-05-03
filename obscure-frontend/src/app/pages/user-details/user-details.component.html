@@ -1,0 +1,301 @@
+<div class="user-details-container">
+  <div class="user-details-header">
+    <h1>User Details</h1>
+    <img src="/assets/icon7.png" class="icon" alt="" />
+  </div>
+
+  <div class="d-flex" id="wrapper">
+    <nav class="sidebar p-3">
+      <ul class="nav flex-column">
+        <li
+          class="nav-item mb-2"
+          [ngClass]="{ active: activeView === 'profile' }"
+        >
+          <a class="nav-link" (click)="setActiveView('profile')">Profile</a>
+        </li>
+        <li
+          class="nav-item mb-2"
+          [ngClass]="{ active: activeView === 'appointments' }"
+        >
+          <a class="nav-link" (click)="setActiveView('appointments')"
+            >Appointments</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <div class="page-content flex-fill" *ngIf="user$ | async as user">
+      <div
+        class="top-bar d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4"
+      >
+        <div>
+          <h2 class="mb-0">Welcome, {{ user.name | titlecase }}</h2>
+          <small>{{ date | date : "fullDate" }}</small>
+        </div>
+      </div>
+
+      <div *ngIf="activeView === 'profile'">
+        <div class="gradient-header p-6"></div>
+
+        <div class="card p-4 profile-card">
+          <div class="row align-items-center mb-3">
+            <div class="col-md-8 d-flex align-items-center">
+              <img
+                src="/assets/avatar.png"
+                alt="User Avatar"
+                class="rounded-circle me-3"
+                width="80"
+                height="80"
+              />
+              <div>
+                <h4 class="mb-0">{{ user.name }}</h4>
+                <small>{{ user.email }}</small>
+              </div>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+              <button
+                (click)="editProfile()"
+                *ngIf="!isEditing"
+                class="btn btn-warning btn-lg mt-3"
+              >
+                Edit
+              </button>
+              <button
+                (click)="save()"
+                *ngIf="isEditing"
+                class="btn btn-warning btn-lg mt-3"
+              >
+                Salveaza
+              </button>
+            </div>
+          </div>
+
+
+          <form [formGroup]="profileForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Full Name</label>
+                <input
+                  [readonly]="!isEditing"
+                  class="form-control"
+                  [ngClass]="{ editing: isEditing }"
+                  formControlName="name"
+                  placeholder="Your First Name"
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Phone Number</label>
+                <input
+                  [readonly]="!isEditing"
+                  [ngClass]="{ editing: isEditing }"
+                  class="form-control"
+                  formControlName="phone"
+                  placeholder="Your Phone Number"
+                />
+              </div>
+            </div>
+
+            <div class="row border-bottom pb-4">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email</label>
+                <input
+                  [readonly]="!isEditing"
+                  [ngClass]="{ editing: isEditing }"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="Your Email"
+                />
+              </div>
+            </div>
+            <div class="preference">
+              <h1 class="mt-5">Preference</h1>
+
+              <div class="cards-wrapper">
+                <div class="info-card" *ngIf="barber$ | async as barber">
+                  <h3 class="card-title">
+                    <i class="fa-solid fa-user-tie"></i> Preferred Barber
+                  </h3>
+                  <div class="card-content d-flex align-items-center">
+                    <img src="{{ barber.imageUrl }}" class="barber-avatar" />
+                    <div class="ms-3">
+                      <h4 class="mb-0">{{ barber.name }}</h4>
+                      <small>{{ barber.managementRole }}</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="info-card" *ngIf="service$ | async as service">
+                  <h3 class="card-title">
+                    <i class="fa-solid fa-scissors"></i> Preferred Service
+                  </h3>
+                  <div class="card-content d-flex align-items-center">
+                    <div class="service-icon me-3">
+                      <img src="assets/soap.png" alt="" />
+                    </div>
+                    <div>
+                      <h4 class="mb-0">{{ service.name }}</h4>
+                      <small
+                        >{{ service.duration }} minutes • ${{
+                          service.price
+                        }}</small
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="info-card">
+                  <h3 class="card-title">
+                    <i class="fa-solid fa-chart-simple"></i> Appointment
+                    Statistics
+                  </h3>
+                  <div
+                    class="card-content stats d-flex justify-content-between mt-3"
+                  >
+                    <div class="text-center">
+                      <span class="stats-value">{{
+                        user.preferences.totalAppointments
+                      }}</span>
+                      <p class="mb-0">Total Visits</p>
+                    </div>
+                    <div class="text-center">
+                      <span class="stats-value">{{
+                        user.preferences.averageRating | number : "1.1-1"
+                      }}</span>
+                      <p class="mb-0">Avg. Rating</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="info-card">
+                  <h3 class="card-title">
+                    <i class="fa-solid fa-clock"></i> Preferred Time Slot
+                  </h3>
+                  <div class="card-content">
+                    <h4 class="mb-1">
+                      {{
+                        user.preferences.preferredTimeSlots.popularInterval
+                          | titlecase
+                      }}
+                    </h4>
+                    <small
+                      >Usually books between
+                      {{
+                        user.preferences.preferredTimeSlots.popularHours
+                      }}</small
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="appointments-table" *ngIf="activeView === 'appointments'">
+        <table
+          class="p-4 table-custom"
+          *ngIf="appointmentsDetails$ | async as appointments"
+        >
+          <thead class="thead-light">
+            <tr>
+              <th>Barber</th>
+              <th>Service</th>
+              <th>Status</th>
+              <th>Price</th>
+              <th>Date</th>
+              <th>Review</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let appointment of appointments">
+              <td>
+                <img
+                  [src]="appointment.barber.imageUrl"
+                  alt=""
+                  style="width: 50px; height: auto; margin-right: 8px"
+                />
+                {{ appointment.barber.name }}
+              </td>
+              <td>{{ appointment.service.name }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'badge-success': appointment.active,
+                    'badge-disabled': !appointment.active
+                  }"
+                >
+                  {{ appointment.active ? "Active" : "In the Past" }}
+                </span>
+              </td>
+              <td>{{ appointment.service.price | currency }}</td>
+              <td>
+                {{ appointment.dateTime | date : "dd/MM/yyyy HH:mm" }}
+              </td>
+
+              <td *ngIf="!appointment.active && !appointment.reviewed">
+                
+                <div *ngIf="!reviewSubmitted[appointment._id]">
+
+                  <span
+                  [ngClass]="{
+                    'label-hidden': selectedRatings[appointment._id] > 0
+                  }"
+                  class="review-label"
+                  >Leave a review</span
+                >
+                <div
+                  [ngClass]="{
+                    'star-moved': selectedRatings[appointment._id] > 0
+                  }"
+                  class="star-wrapper"
+                  (mouseleave)="resetHover(appointment._id)"
+                >
+                  <a
+                    *ngFor="let star of stars"
+                    class="fas fa-star"
+                    (click)="
+                      setRating(star, appointment.barber._id, appointment._id)
+                    "
+                    (mouseover)="onStarHover(star, appointment._id)"
+                    (mouseleave)="resetHover(appointment._id)"
+                    [ngClass]="{
+                      selected:
+                        star <=
+                        (selectedRatings[appointment._id] ||
+                          hoverRatings[appointment._id] ||
+                          0)
+                    }"
+                  ></a>
+                </div>
+                <div
+                  class="comment-container"
+                  [ngClass]="{ visible: selectedRatings[appointment._id] > 0 }"
+                >
+                  <input
+                    type="text"
+                    [(ngModel)]="reviewComments[appointment._id]"
+                    placeholder="Add a comment"
+                  />
+                  <button (click)="submitReview(appointment)">Send</button>
+                </div>
+
+                </div>
+
+                <div class="review-confirmation" *ngIf="reviewSubmitted[appointment._id]">
+                  <i class="fas fa-check checkmark"></i> Review trimis!
+                </div>
+                
+              </td>
+
+              <td
+                class="badge-disabled"
+                *ngIf="!appointment.active && appointment.reviewed"
+              >
+                <span>Already reviewed</span>
+              </td>
+              <td *ngIf="appointment.active"><button (click)="cancelAppointment(appointment)" class="btn btn-warning">Cancel</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

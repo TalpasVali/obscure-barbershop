@@ -1,0 +1,157 @@
+.master-details-container {
+    font-family: "limelight", "DM sans";
+    background-color: #363640;
+
+    .master-details-header {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("/assets/image13.jpg");
+        background-size: cover;
+        background-position: center;
+        min-height: 60vh;
+        text-align: center;
+    
+        h1 {
+          position: absolute;
+          left: 300px;
+          bottom: 45%;
+          font-size: 3rem;
+          font-weight: bold;
+          color: white;
+        }
+    
+        .icon {
+          position: absolute;
+          bottom: 30%;
+          opacity: 0;
+          transform: translateX(-50px);
+          animation: slideInLeft 1s forwards;
+          animation-delay: 0.5s;
+          width: 200px;
+          height: 200px;
+          margin-top: 1rem;
+        }
+    
+        @keyframes slideInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-50px);
+          }
+          to {
+            opacity: 1; 
+            transform: translateX(0);
+          }
+        }
+      }
+
+
+      .master-details-content {
+        /* Zonă de conținut principal */
+        display: flex;
+        flex-wrap: wrap;
+        padding: 2rem 1rem;
+    
+        .image-col {
+          flex: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-bottom: 1rem;
+    
+          img {
+            // max-width: 100%;
+            width: 580px;
+            height: 580px;
+            border-radius: 0.5rem;
+          }
+        }
+    
+        .details-col {
+          flex: 2;
+          min-width: 300px;
+          margin-left: 2rem;
+    
+          .title {
+            font-size: 1.8rem;
+            margin: 0 0 1rem;
+            color: gold;
+          }
+    
+          .rating {
+            margin: 0.5rem 0 1rem;
+            
+            .star {
+                display: inline-block;
+                position: relative;
+                // width: 1em;      
+                height: 1em;      
+                font-size: 2rem;  
+                color: #ccc;     
+                overflow: hidden;  
+              }
+              .filled {
+                color: gold;
+              }
+              .half {
+                color: #ccc;
+              }
+              .half::before {
+                content: "★";
+                color: gold;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 50%;
+                height: 100%;
+                overflow: hidden;
+              }
+
+            .reviews {
+              font-size: 0.9rem;
+              color: white;
+            }
+          }
+    
+          .description {
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: white;
+          }
+    
+          .services {
+            .service {
+              display: flex;
+              align-items: center;
+              margin-bottom: 1rem;
+    
+              .service-label {
+                flex: 1;
+                font-weight: 600;
+                color: white;
+              }
+    
+              .progress {
+                flex: 3;
+                background-color: #e9ecef;
+                border-radius: 0.25rem;
+                overflow: hidden;
+                height: 8px;
+                margin: 0 1rem;
+                position: relative;
+    
+                .progress-bar {
+                  background-color: gold;
+                  height: 100%;
+                  transition: width 0.4s ease;
+                }
+              }
+    
+              .percent {
+                color: #bba53d;
+                flex: 0;
+                font-weight: 600;
+              }
+            }
+          }
+        }
+      }
+}

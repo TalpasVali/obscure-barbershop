@@ -1,0 +1,41 @@
+<div class="masters-container">
+  <div class="masters-header">
+    <h1>Masters</h1>
+    <img src="/assets/icon6.png" class="icon" alt="" />
+  </div>
+  <section class="our-masters container py-5">
+    <div class="row my-4">
+      <div
+        class="col-md-3"
+        *ngFor="let barber of barbers$ | async"
+        role="button"
+      >
+        <div
+          class="card text-center barber-card my-4"
+          (click)="getBarbers(barber)"
+        >
+          <img
+            [src]="barber.imageUrl"
+            class="card-img-top"
+            alt="Barber image"
+          />
+          <div class="card-body">
+            <p class="small">{{ barber.managementRole }}</p>
+            <h6>{{ barber.name }}</h6>
+            <p class="review">
+              {{ barber.averageRating | number : "1.1-1" }} <span>★</span>
+            </p>
+
+            <div class="row social-icons">
+              <i class="fa-brands fa-facebook col-sm"></i>
+              <i class="fa-brands fa-twitter col-sm"></i>
+              <i class="fa-brands fa-instagram col-sm"></i>
+              <i class="fa-brands fa-youtube col-sm"></i>
+              <i class="fa-brands fa-tiktok col-sm"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

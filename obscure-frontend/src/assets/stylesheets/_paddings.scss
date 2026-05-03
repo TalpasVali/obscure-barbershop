@@ -1,0 +1,25 @@
+@each $size, $value in $spacing-sizes {
+    .p-#{$size} {
+      padding: $value;
+    }
+    .pt-#{$size} {
+      padding-top: $value;
+    }
+    .pb-#{$size} {
+      padding-bottom: $value;
+    }
+    .pl-#{$size} {
+      padding-left: $value;
+    }
+    .pr-#{$size} {
+      padding-right: $value;
+    }
+    .px-#{$size} {
+      padding-left: $value;
+      padding-right: $value;
+    }
+    .py-#{$size} {
+      padding-top: $value;
+      padding-bottom: $value;
+    }
+  }

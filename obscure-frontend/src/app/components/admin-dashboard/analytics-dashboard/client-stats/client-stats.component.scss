@@ -1,0 +1,78 @@
+.client-stats-card {
+    border: none;
+    border-radius: .5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+  
+    .card-body {
+      padding: 1.5rem;
+    }
+  
+    .card-title {
+      font-weight: 600;
+    }
+  
+    .card-subtitle {
+      font-size: 1rem;
+      color: #6c757d;
+    }
+  
+    .row {
+      &.mb-3 {
+        margin-bottom: 1.5rem;
+      }
+      &.stats-numbers {
+        margin-top: 1.5rem;
+      }
+    }
+  
+    /* procente */
+    .percent {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+  
+    .label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      padding-left: 4px;
+      color: #495057;
+  
+      &.label-new::before { background-color: #ffc107; }
+      &.label-returning::before { background-color: #0d6efd; }
+  
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+    }
+  
+    .change-text {
+      font-size: 0.9rem;
+      i {
+        margin-right: 0.25rem;
+        vertical-align: middle;
+      }
+    }
+  
+    .stats-numbers {
+      .number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #6c757d;
+        padding-left: 0;
+        &::before { display: none; }
+      }
+    }
+  }
+  

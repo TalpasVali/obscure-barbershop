@@ -1,0 +1,41 @@
+<div class="heatmap-container">
+    <h3>Occupancy Heatmap (current week)</h3>
+    <p class="subtitle">The busiest time slots</p>
+  
+    <!-- <div *ngIf="loading$ | async" class="loading">Se încarcă…</div> -->
+  
+    <ng-container *ngIf="(heatmap$ | async) as heatmap; else noData">
+      <ng-container >
+        <div class="grid">
+          <!-- header gol în colțul stânga-sus -->
+          <div class="cell header"></div>
+          <!-- zilele săptămânii -->
+          <div class="cell header" *ngFor="let day of heatmap.dateLabels">
+            {{ day | date: 'EEE' }} 
+          </div>
+  
+          <!-- rânduri orare -->
+          <ng-container *ngFor="let hour of heatmap.hourLabels; let i = index">
+            <!-- coloana oră -->
+            <div class="cell time">
+              {{ hour }}
+            </div>
+            <!-- celulele heatmap -->
+            <ng-container *ngFor="let _ of heatmap.dateLabels; let j = index">
+              <div
+                class="cell heatmap-cell"
+                [ngStyle]="{ 'background-color': getBgColor(heatmap.data[j][i], 4) }"
+              >
+                {{ heatmap.data[j][i] }}
+              </div>
+            </ng-container>
+          </ng-container>
+        </div>
+      </ng-container>
+    </ng-container>
+  
+    <ng-template #noData>
+      <div class="no-data">Nu există date.</div>
+    </ng-template>
+  </div>
+  

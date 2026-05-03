@@ -1,0 +1,55 @@
+.heatmap-container {
+    padding: 1rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: auto;
+  }
+  
+  .subtitle {
+    color: #666;
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .loading,
+  .no-data {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+  }
+  
+  .grid {
+    display: grid;
+    /* o coloană fixă pentru ore + câte 1fr pentru fiecare zi */
+    grid-template-columns: 80px repeat(7, 1fr);
+    /* fiecare rând are 40px înălțime */
+    grid-auto-rows: 40px;
+    gap: 10px;
+  }
+  
+  .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+  
+  .header {
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .time {
+    font-weight: bold;
+    color: #444;
+  }
+  
+  .heatmap-cell {
+    color: white;
+    transition: background-color 0.2s;
+  }
+  

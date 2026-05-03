@@ -1,0 +1,60 @@
+<!-- gallery-management.component.html -->
+
+<div class="gallery-management h-100">
+    <div class="h-100">
+      <!-- <header class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Manage Gallery</h1>
+        <button
+        class="btn-primary"
+          (click)="openUploadDialog()"
+        >
+          <i class="fas fa-plus"></i> Add Image
+        </button>
+      </header> -->
+
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">Gallery Management</h4>
+        <button class="btn btn-primary" (click)="openUploadDialog()">
+          <i class="fa-solid fa-user-plus me-2"></i> Add Image
+        </button>
+      </div>
+      <p class="text-muted mb-4">Manage your system Image</p>
+
+  
+      <!-- Poți arăta un spinner cât se încarcă
+      <div *ngIf="loading$ | async" class="text-center my-5">
+        <mat-spinner></mat-spinner>
+      </div> -->
+  
+      <div class="row g-4">
+        <div
+          class="col-6 col-sm-4 col-md-3 col-lg-2"
+          *ngFor="let image of gallery$ | async"
+        >
+          <div class="gallery-item">
+            <img
+              [src]="image.url"
+              class="img-fluid enlarged"
+              [alt]="image.service"
+            />
+            <div class="overlay">
+              <button
+                class="action-btn"
+                (click)="openViewDialog(image)"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+              <button
+                class="action-btn"
+                (click)="deleteImage(image.id)"
+              >
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

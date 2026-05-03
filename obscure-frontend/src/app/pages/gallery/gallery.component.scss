@@ -1,0 +1,209 @@
+.gallery-section {
+  font-family: "DM Sans", sans-serif;
+  background-color: #363640;
+
+  .gallery-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("/assets/image15.jpg");
+    background-size: cover;
+    background-position: bottom;
+    min-height: 60vh;
+    text-align: center;
+
+    h1 {
+      position: absolute;
+      left: 300px;
+      bottom: 45%;
+      font-size: 3rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .icon {
+      position: absolute;
+      bottom: 30%;
+      transform: translateX(-50px);
+      opacity: 0;
+      animation: slideInLeft 1s forwards 0.5s;
+      width: 200px;
+      height: 200px;
+    }
+
+    @keyframes slideInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+
+  .grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 5px;
+    grid-auto-rows: minmax(250px, auto);
+    padding: 1px;
+  }
+
+  // Baza “photo-card”
+  .photo-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    .photo-card-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 1rem;
+      // font-size: 2rem;
+      background-color: rgba(0, 0, 0, 0.5);
+      border-radius: 0.75rem;
+      transition: background-color 0.3s ease;
+
+      .photo-card-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: gold;
+        margin-bottom: 0.5rem;
+      }
+
+      .photo-card-icon {
+        color: #bba53d;
+      }
+    }
+
+    // Badge în colț
+    &-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 10;
+      background-color: gold;
+      color: black;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: rgb(220, 38, 38);
+      }
+    }
+
+    // Imagine + zoom la hover
+    &-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    &:hover .photo-card-image {
+      transform: scale(1.1);
+    }
+
+    // Overlay cu gradient + detalii
+    &-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8),
+        rgba(0, 0, 0, 0.5),
+        transparent
+      );
+      display: flex;
+      justify-content: flex-end;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    &:hover .photo-card-overlay {
+      opacity: 1;
+    }
+
+    // Conținut text în overlay
+    &-content {
+      transform: translateY(10px);
+      transition: transform 0.3s ease;
+    }
+    &:hover .photo-card-content {
+      transform: translateY(0);
+    }
+
+    &-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    &-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+
+      &-text {
+        font-size: 0.875rem;
+        color: #fff;
+      }
+
+      &-icon {
+        color: rgb(252, 165, 165);
+        font-size: 1rem;
+      }
+    }
+  }
+
+  // Span-uri mari cu efecte suplimentare
+  .span-2,
+  .span-3 {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  .span-2 {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 400px;
+  }
+  .span-3 {
+    grid-column: span 3;
+    grid-row: span 3;
+    min-height: 600px;
+
+    &:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+  }
+}

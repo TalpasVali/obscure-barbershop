@@ -1,0 +1,89 @@
+.contact-section {
+  font-family: "DM sans", "limelight";
+  background-color: #363640;
+
+  .contact-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("/assets/image15.jpg");
+    background-size: cover;
+    background-position: bottom;
+    min-height: 60vh;
+    text-align: center;
+
+    h1 {
+      position: absolute;
+      left: 300px;
+      bottom: 45%;
+      font-size: 3rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .icon {
+      position: absolute;
+      bottom: 30%;
+      opacity: 0;
+      transform: translateX(-50px);
+      animation: slideInLeft 1s forwards;
+      animation-delay: 0.5s;
+      width: 200px;
+      height: 200px;
+    }
+
+    @keyframes slideInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+
+  .info {
+    font-size: 0.9rem;
+    color: white;
+    background-color: transparent;
+    // border: 1px solid white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 600px;
+
+    h5 {
+      color: gold;
+    }
+
+    i {
+      font-size: 1.2rem;
+      color: #bba53d;
+      transition: color 0.2s;
+      margin-right: 10px;
+    }
+
+    .working-hours {
+      font-size: 1rem;
+      color: white;
+    
+      li {
+        list-style: none;
+        margin-bottom: 10px;
+        color: white;
+        
+
+        strong {
+            margin-right: 10px;
+            color: #bba53d;
+            font-weight: bold;
+        }
+      }
+    }
+  }
+
+  .map-container {
+    height: 600px;
+    background-color: #e9ecef;
+
+    iframe {
+      min-height: 100%;
+    }
+  }
+}

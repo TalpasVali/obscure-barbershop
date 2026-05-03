@@ -1,0 +1,61 @@
+<div class="h-100">
+    <div class="h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Service Management</h4>
+            <button class="btn btn-primary" (click)="addService()">
+              <i class="fa-solid fa-user-plus me-2"></i> Add Service
+            </button>
+          </div>
+
+
+
+      <p class="text-muted mb-4">Manage your system services</p>
+  
+      <!-- 🔍 Search + Filter -->
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <input type="text"
+               class="form-control flex-fill"
+               placeholder="Search services..."
+               [formControl]="searchControl">
+      </div>
+  
+      <!-- 📊 Table -->
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Duration</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let service of filteredServices$ | async">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle d-flex justify-content-center align-items-center text-white bg-primary"
+                     style="width: 40px; height: 40px;">
+                  {{ getInitials(service.name) }}
+                </div>
+                {{ service.name }}
+              </div>
+            </td>
+            <td>{{ service.description }}</td>
+            <td>{{ service.duration }} min</td>
+            <td>{{ service.type }}</td>
+            <td>{{ service.price | currency}}</td>
+            <td>
+              <i class="fa-solid fa-pen-to-square me-4 edit-icon" (click)="editService(service)"></i>
+              <i class="fa-solid fa-trash delete-icon" (click)="deleteService(service)"></i>
+          </tr>
+        </tbody>
+      </table>
+  
+      <div class="text-muted small mt-2">
+        Showing {{ (filteredServices$ | async)?.length }} service
+      </div>
+    </div>
+  </div>
+  

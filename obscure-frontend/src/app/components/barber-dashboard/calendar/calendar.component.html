@@ -1,0 +1,47 @@
+<div class="week-calendar">
+
+    <!-- Butoane navigare săptămână -->
+    <div class="calendar-controls">
+      <button (click)="prevWeek()">Prev</button>
+      <span class="mx-3">
+        {{ weekDays[0] | date: 'MMM d' }} - {{ weekDays[6] | date: 'MMM d, y' }}
+      </span>
+      <button (click)="nextWeek()">Next</button>
+    </div>
+  
+    <!-- Headere zile (Luni, Marți, ...) -->
+    <div class="days-header">
+      <div class="day-cell hour-cell">Ore</div>
+      <div class="day-cell" *ngFor="let day of weekDays" [ngClass]="{'current-day': isToday(day)}">
+        {{ day | date: 'EEE, d' }}
+      </div>
+    </div>
+  
+    <!-- Corpul calendarului: ore pe rând, zile pe coloane -->
+    <ng-container *ngIf="appointments$ | async as appointments">
+      <div class="calendar-body">
+        <div class="time-row" *ngFor="let hour of hours">
+          <!-- Eticheta oră (ex: 9:00, 10:00, etc.) -->
+          <div class="day-cell hour-cell">
+            {{ hour }}:00
+          </div>
+  
+          <!-- Pentru fiecare zi a săptămânii, afișăm slotul -->
+          <div class="day-cell" *ngFor="let day of weekDays">
+            <!-- Afișăm programările din acest slot -->
+            <div
+              class="appointment"
+              *ngFor="let appt of getAppointmentsForSlot(appointments, day, hour)"
+              [ngStyle]="getAppointmentStyle(appt, hour)"
+              (click)="onAppointmentClick(appt)"
+            >
+              {{ appt.clientName }}
+              <span>{{appt.dateTime | date:'HH:mm'}}</span>
+              <!-- Poți adăuga și alte detalii, de ex.: {{ appt.dateTime | date:'HH:mm' }} -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  

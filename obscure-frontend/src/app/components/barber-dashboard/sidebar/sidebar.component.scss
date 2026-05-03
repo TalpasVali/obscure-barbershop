@@ -1,0 +1,30 @@
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    height: 100%;
+    
+    .sidebar-header {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      
+      .logo {
+        width: 36px;
+        height: 36px;
+      }
+    }
+    
+    .nav-link {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      i {
+      margin-right: 10px;
+
+      }
+      &:hover {
+        background-color: #343a40;
+        text-decoration: none;
+      }
+      &.active {
+        background-color: #495057;
+      }
+    }
+  }

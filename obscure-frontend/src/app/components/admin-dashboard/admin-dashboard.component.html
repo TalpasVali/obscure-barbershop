@@ -1,0 +1,76 @@
+<div class="admin-dashboard d-flex">
+  <aside
+    class="sidebar bg-dark text-white"
+    *ngIf="currentUser$ | async as user"
+  >
+    <div class="sidebar-header d-flex align-items-center flex-shrink-0 p-3">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png"
+        alt="Barber Logo"
+        class="logo me-2"
+      />
+      <div>
+        <h6 class="mb-0">{{ user.name }}</h6>
+        <!-- <small class="text-muted">{{ accountType }}</small> -->
+      </div>
+    </div>
+    <nav class="nav flex-column">
+      <a
+        class="nav-link text-white"
+        ngClass="{'active': currentSection === 'dashboard'}"
+        (click)="changeSection('dashboard')"
+      >
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+      </a>
+      <a
+        class="nav-link text-white"
+        ngClass="{'active': currentSection === 'users'}"
+        (click)="changeSection('users')"
+      >
+        <i class="fa-solid fa-users-gear"></i> Users
+      </a>
+      <a
+        class="nav-link text-white"
+        ngClass="{'active': currentSection === 'barbers'}"
+        (click)="changeSection('barbers')"
+      >
+        <i class="fa-solid fa-user-tie"></i> Barbers
+      </a>
+      <a
+        class="nav-link text-white"
+        ngClass="{'active': currentSection === 'services'}"
+        (click)="changeSection('services')"
+      >
+        <i class="fa-solid fa-scissors"></i> Services
+      </a>
+      <a
+        class="nav-link text-white"
+        ngClass="{'active': currentSection === 'gallery'}"
+        (click)="changeSection('gallery')"
+      >
+      <i class="fa-solid fa-photo-film"></i> Gallery
+      </a>
+    </nav>
+  </aside>
+
+  <main *ngIf="currentSection === 'dashboard'" class="content flex-grow-1 p-4">
+    <app-analytics-dashboard></app-analytics-dashboard>
+  </main>
+
+  <main *ngIf="currentSection === 'users'" class="content flex-grow-1 p-4">
+    <app-user-management></app-user-management>
+  </main>
+
+  <main *ngIf="currentSection === 'barbers'" class="content flex-grow-1 p-4">
+    <app-barber-management></app-barber-management>
+  </main>
+
+  <main *ngIf="currentSection === 'services'" class="content flex-grow-1 p-4">
+    <app-service-management></app-service-management>
+  </main>
+
+  <main *ngIf="currentSection === 'gallery'" class="content overflow-auto flex-grow-1 p-4">
+    <app-gallery-management></app-gallery-management>
+  </main>
+
+</div>

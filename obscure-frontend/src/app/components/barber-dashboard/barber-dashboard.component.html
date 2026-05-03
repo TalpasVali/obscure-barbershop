@@ -1,0 +1,60 @@
+<div class="barber-dashboard d-flex">
+  <!-- SIDEBAR -->
+  <app-sidebar
+    [selectedItem]="currentSelection"
+    (selectionChanged)="onSidebarSelectionChanged($event)"
+  ></app-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <main *ngIf="currentSelection === 'dashboard'" class="main-content flex-grow-1 p-4">
+    <!-- TOP HEADER -->
+    <app-dashboard-header></app-dashboard-header>
+
+    <!-- CALENDAR & UPCOMING APPOINTMENTS -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-8">
+        <div class="card h-100">
+          <div class="card-body">
+            <app-appointments-analytics></app-appointments-analytics>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <app-upcoming-appointments></app-upcoming-appointments>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVENUE ANALYTICS & RECENT ACTIVITY -->
+    <div class="row g-3">
+      <div class="col-md-8">
+        <div class="card h-100">
+          <div class="card-body">
+            <app-revenue-analytics></app-revenue-analytics>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <app-service-distribution></app-service-distribution>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main *ngIf="currentSelection === 'appointments'" class="main-content flex-grow-1">
+    <app-calendar></app-calendar>
+  </main>
+
+  <main *ngIf="currentSelection === 'charts'" class="main-content flex-grow-1">
+    <app-chart-tab></app-chart-tab>
+  </main>
+
+  <main *ngIf="currentSelection === 'accountDetails'" class="main-content flex-grow-1">
+    <app-account-details></app-account-details>
+  </main>
+</div>

@@ -1,0 +1,46 @@
+<div class="master-details-container" *ngIf="barber$ | async as barber">
+  <div class="master-details-header">
+    <h1>{{ barber.name }}</h1>
+    <img src="/assets/icon9.png" class="icon" alt="" />
+  </div>
+
+  <section class="master-details-content container pt-5">
+    <div class="image-col">
+      <img src="{{ barber.imageUrl }}" alt="Dominick Rossi" />
+    </div>
+    <div class="details-col">
+      <h2 class="title pt-5">
+        {{ barber.managementRole }}
+      </h2>
+      <div class="rating">
+        <div class="stars">
+          <ng-container *ngFor="let star of stars; let i = index">
+            <ng-container [ngSwitch]="getStarType(i, barber.averageRating)">
+              <i *ngSwitchCase="'full'" class="star filled">★</i>
+              <i *ngSwitchCase="'half'" class="star half">★</i>
+              <i *ngSwitchDefault class="star">★</i>
+            </ng-container>
+          </ng-container>
+        </div>
+        <span class="reviews" *ngIf="barber.reviewCount">({{ barber.reviewCount }} reviews)</span
+        >
+      </div>
+      <p class="description pt-3">
+        {{ barber.description }}
+      </p>
+
+      <div class="services" *ngIf="barber.topServices && barber.topServices.length">
+        <div class="service py-3" *ngFor="let top of barber.topServices">
+          <div class="service-label">
+            {{ getServiceById(top.service) }}
+           
+          </div>
+          <div class="progress">
+            <div class="progress-bar" [ngStyle]="{'width': top.percentage + '%' }"></div>
+          </div>
+          <span class="percent">{{  top.percentage | number:'1.0-0' }}%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

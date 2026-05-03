@@ -1,0 +1,144 @@
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); // Aranjează cardurile 2 câte 2
+  gap: 10px; // Spațiu între carduri
+  width: 100%;
+  height: 100%;
+
+    .card {
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards;
+
+      &:nth-child(1) {
+        animation-delay: 1s;
+      }
+
+      &:nth-child(2) {
+        animation-delay: 1.2s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 1.4s;
+      }
+
+      &:nth-child(4) {
+        animation-delay: 1.6s;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .content {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        transition: transform 0.5s;
+
+        &:hover {
+          transform: translateY(-20px);
+        }
+
+        .imgBx {
+          position: relative;
+          width: 50px;
+          height: 50px;
+          overflow: hidden;
+
+          img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+
+        .contentBx {
+          padding: 0 24px;
+
+          h3 {
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            font-size: 28px;
+            text-align: center;
+            margin: 20px 0 10px;
+            line-height: 1.1em;
+          }
+
+          span {
+            display: block;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: initial;
+            text-align: center;
+            text-wrap: balance;
+          }
+        }
+      }
+
+      .sci {
+        position: absolute;
+        bottom: 40px;
+        display: flex;
+
+        li {
+          list-style: none;
+          margin: 0 6px;
+          transform: translateY(40px);
+          transition: transform 0.4s, opacity 0.4s;
+          opacity: 0;
+
+          .card:hover & {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+
+  .credits {
+    position: fixed;
+    color: white;
+    bottom: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding-right: 100px;
+      grid-template-columns: 1fr; // Un card pe linie pentru dispozitive mobile
+    }
+  }
+
+  // @media (max-width: 1024px) {
+  //   .container {
+  //     flex-direction: column;
+  //     padding-right: 100px;
+  //     grid-template-columns: 2fr 2fr; // Un card pe linie pentru dispozitive mobile
+  //   }
+  // }

@@ -1,0 +1,60 @@
+<!-- src/app/components/barber-performance-analytics/barber-performance-analytics.component.html -->
+<div class="card performance-card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="card-title mb-0">Performanța barberilor</h5>
+  
+        <!-- dropdown perioadă -->
+        <div class="d-flex align-items-center">
+          <select class="form-select me-2"
+                  [(ngModel)]="period"
+                  (ngModelChange)="onPeriodChange($event)">
+            <option *ngFor="let o of periods" [value]="o.value">
+              {{ o.label }}
+            </option>
+          </select>
+  
+          <!-- date pickers pentru custom -->
+          <ng-container *ngIf="period === 'custom'">
+            <input type="date" class="form-control me-2"
+                   [(ngModel)]="startDate" />
+            <input type="date" class="form-control me-2"
+                   [(ngModel)]="endDate" />
+            <button class="btn btn-primary" (click)="onCustomApply()">
+              Apply
+            </button>
+          </ng-container>
+        </div>
+      </div>
+  
+      <p class="card-subtitle text-muted mb-4">
+        Revenue generated, number of appointments, busy vs. free time
+      </p>
+
+  
+      <!-- tabelul de date -->
+      <div  class="table-responsive">
+        <table class="table table-borderless mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Barber</th>
+              <th class="text-end">Revenue</th>
+              <th class="text-end">Appointments</th>
+              <th class="text-end">Occupied %</th>
+              <th class="text-end">Free time %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of (performances$ | async)">
+              <td>{{ b.barberName }}</td>
+              <td class="text-end">{{ b.totalRevenue | currency:'USD':'symbol':'1.0-0' }}</td>
+              <td class="text-end">{{ b.appointmentsCount }}</td>
+              <td class="text-end">{{ b.occupiedPercentage | number:'1.0-0'}}%</td>
+              <td class="text-end">{{ b.freePercentage | number:'1.0-0'}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  

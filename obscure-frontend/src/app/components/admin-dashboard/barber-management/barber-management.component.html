@@ -1,0 +1,61 @@
+<div class="h-100">
+    <div class="h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Barber Management</h4>
+            <button class="btn btn-primary" (click)="addBarber()">
+              <i class="fa-solid fa-user-plus me-2"></i> Add Barber
+            </button>
+          </div>
+
+
+
+      <p class="text-muted mb-4">Manage your system barbers and their roles</p>
+  
+      <!-- 🔍 Search + Filter -->
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <input type="text"
+               class="form-control flex-fill"
+               placeholder="Search barbers..."
+               [formControl]="searchControl">
+      </div>
+  
+      <!-- 📊 Table -->
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Barbers</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Top Service</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let barber of filteredBarbers$ | async">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle d-flex justify-content-center align-items-center text-white bg-primary"
+                     style="width: 40px; height: 40px;">
+                  {{ getInitials(barber.name) }}
+                </div>
+                {{ barber.name }}
+              </div>
+            </td>
+            <td>{{ barber.email }}</td>
+            <td>{{ barber.phone }}</td>
+            <td>
+              <!-- <i class="fa-solid fa-sliders"></i> -->
+            </td>
+            <td>
+              <i class="fa-solid fa-pen-to-square mr-4 edit-icon" (click)="editBarber(barber)"></i>
+              <i class="fa-solid fa-trash delete-icon" (click)="deleteBarber(barber)"></i>
+          </tr>
+        </tbody>
+      </table>
+  
+      <div class="text-muted small mt-2">
+        Showing {{ (filteredBarbers$ | async)?.length }} barber
+      </div>
+    </div>
+  </div>
+  

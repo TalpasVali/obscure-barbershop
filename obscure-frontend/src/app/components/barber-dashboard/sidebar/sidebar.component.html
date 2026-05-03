@@ -1,0 +1,26 @@
+<aside class="sidebar bg-dark text-white" *ngIf="user$ | async as user">
+    <div class="sidebar-header d-flex align-items-center p-3">
+      <img 
+        src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" 
+        alt="Barber Logo" 
+        class="logo me-2"
+      />
+      <div>
+        <h6 class="mb-0">{{ user.name }}</h6>
+        <!-- <small class="text-muted">{{ accountType }}</small> -->
+      </div>
+    </div>
+    <nav class="nav flex-column">
+      <a class="nav-link text-white" [ngClass]="{'active': selectedItem === 'dashboard'}" (click)="selectItem('dashboard')">
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+      </a>
+      <a class="nav-link text-white" [ngClass]="{'active': selectedItem === 'appointments'}" (click)="selectItem('appointments')">
+        <i class="fa-regular fa-calendar"></i> Appointments
+      </a>
+
+      <a class="nav-link text-white" [ngClass]="{'active': selectedItem === 'accountDetails'}" (click)="selectItem('accountDetails')">
+        <i class="fa-solid fa-user"></i> Account details
+      </a>
+      
+    </nav>
+  </aside>

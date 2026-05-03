@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0">Dashboard Overview</h4>
+  <div class="d-flex align-items-center">
+    <!-- Exemplu icon notificare -->
+    <i class="fa-solid fa-bell"></i>
+    <!-- Avatar utilizator -->
+    <!-- <img
+      src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png"
+      alt="User Avatar"
+      class="avatar"
+    /> -->
+  </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4" *ngIf="user$ | async as user">
+  <div class="col-sm-6 col-md-3">
+    <div class="card card-stats">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <h6 class="mb-0">Today's Appointments</h6>
+          <i class="fa-solid fa-calendar"></i>
+        </div>
+        <h3>{{ user.totalAppointmentsToday }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-3">
+    <div class="card card-stats">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <h6 class="mb-0">Total Clients</h6>
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <h3>{{ user.appointmentsCount }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-3">
+    <div class="card card-stats">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <h6 class="mb-0">Revenue</h6>
+          <i class="fa-solid fa-dollar-sign"></i>
+        </div>
+        <h3>{{ user.totalRevenueToday | currency }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-3">
+    <div class="card card-stats">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <h6 class="mb-0">Average Rating</h6>
+          <i class="fa-solid fa-star"></i>
+        </div>
+
+        <h3 class="mb-0 me-2">{{ user.averageRating | number: "1.1-1" }}</h3>
+      </div>
+    </div>
+  </div>
+</div>

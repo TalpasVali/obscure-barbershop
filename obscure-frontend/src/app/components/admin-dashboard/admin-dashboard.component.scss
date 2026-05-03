@@ -1,0 +1,57 @@
+// src/app/layout/admin-dashboard.component.scss
+
+.admin-dashboard {
+  display: flex;
+  height: 100vh;  // ocupă tot viewport-ul
+
+  .sidebar {
+    // preluat din codul tău + forțăm flex aici
+    flex: 0 0 220px;       // nu se strânge, lățime fixă 220px
+    min-height: 100vh;
+    overflow-y: auto;      // scroll intern dacă meniul e mai lung
+    background-color: #343a40;
+    color: #fff;
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+
+      .logo {
+        width: 36px;
+        height: 36px;
+        margin-right: 0.5rem;
+      }
+    }
+
+    .nav {
+      .nav-link {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+
+        i {
+          margin-right: 0.5rem;
+        }
+
+        &:hover {
+          background-color: #23272b;
+          text-decoration: none;
+        }
+
+        &.active {
+          background-color: #495057;
+        }
+      }
+    }
+  }
+
+  .content {
+    flex: 1;                // ocupă tot spațiul rămas
+    overflow-y: auto;       // scroll intern
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+  }
+}

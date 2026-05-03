@@ -1,0 +1,225 @@
+.home-page {
+  font-family: "limelight", "DM sans"; 
+  background-color: #363640;
+
+  .hero {
+    background-image: url("/assets/image1.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 60vh;
+  }
+
+  .services-section {
+    background-color: #f8f8f8;
+  }
+
+  .barber-section {
+    background-color: #363640;
+    padding: 3rem 0;
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== Partea 1 (top-row) ===== */
+    .top-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 4rem;
+
+      @media (max-width: 992px) {
+        flex-direction: column;
+      }
+
+      .left-image {
+        flex: 1;
+
+        img {
+          width: 100%;
+          border-radius: 4px;
+          object-fit: cover;
+          /* Poți seta o înălțime fixă, dacă vrei un aspect uniform */
+        }
+      }
+
+      .right-content {
+        flex: 1;
+
+        h2 {
+          font-size: 2rem;
+          margin-bottom: 1.5rem;
+          color: gold;
+        }
+
+        .services-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(200px, 1fr));
+          gap: 2rem;
+
+          .service-item {
+            background: transparent;
+            padding: 1rem;
+            border-radius: 4px;
+
+            h4 {
+              font-size: 1.1rem;
+              margin-bottom: 0.5rem;
+              color: gold;
+            }
+
+            p {
+              font-size: 0.95rem;
+              color: white;
+            }
+          }
+        }
+      }
+    }
+
+    /* ===== Partea 2 (bottom-row) ===== */
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+
+      @media (max-width: 992px) {
+        flex-direction: column;
+      }
+
+      .left-text {
+        flex: 1;
+
+        h2 {
+          font-size: 2rem;
+          margin-bottom: 1rem;
+          color: gold;
+        }
+
+        p {
+          margin-bottom: 1.5rem;
+          color: white;
+        }
+      }
+
+      .center-image {
+        flex: 1;
+        text-align: center; /* Ca să fie centrat în coloană */
+
+        img {
+          width: 100%;
+          height: 500px;
+          border-radius: 4px;
+          object-fit: cover;
+        }
+      }
+
+      .right-stats {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .stat-item {
+          background: transparent;
+          border-bottom: 3px solid gold;
+          border-radius: 4px;
+          padding: 1rem;
+          text-align: center;
+
+          h3 {
+            font-size: 4rem;
+            color: gold;
+            margin-bottom: 0.5rem;
+          }
+
+          p {
+            color: white;
+          }
+        }
+      }
+    }
+  }
+
+  .subhome-section {
+    background: url("/assets/image6.jpg") center center / cover no-repeat;
+    min-height: 700px;
+  }
+
+  .text-gold {
+    color: gold;
+    font-size: 5rem;
+    font-weight: bold;
+  }
+
+  .pricing-section {
+
+    .category {
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .text-essentials {
+      color: white;
+      font-weight: bold;
+    }
+
+    .text-signature {
+      color: #bba53d;
+      font-weight: bold;
+    }
+
+    .text-connoisseur {
+      color: gold;
+      font-weight: bold;
+    }
+
+    .pricing-item {
+      .fw-bold {
+        font-size: 1.1rem;
+      }
+
+      .service-name {
+        font-family: "DM sans", sans-serif;
+        font-weight: bold;
+        color: gold;
+      }
+
+      .price {
+        font-family: "limelight";
+        color: gold;
+      }
+      p {
+        color: white;
+        margin-top: 0.3rem;
+        font-size: 0.9rem;
+
+      }
+      .text-muted {
+        
+      }
+    }
+  }
+
+  .cta-section {
+    img {
+      width: 100%;
+      height: 700px;
+    }
+  }
+
+  .site-footer {
+    background-color: #333;
+    color: #fff; // text alb sau aurit (#ffcc00)
+    .btn-primary {
+      background-color: #ffcc00;
+      border-color: #ffcc00;
+      color: #333; // dacă vrei contrast
+    }
+    // Alte stiluri personalizate...
+  }
+}

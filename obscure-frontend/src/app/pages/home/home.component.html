@@ -1,0 +1,170 @@
+<!-- <div class="home-container">
+    <app-image-carousel></app-image-carousel>
+</div> -->
+
+<div class="container-fluid px-0 home-page">
+  <!-- HERO SECTION -->
+  <section
+    class="hero bg-dark text-white text-center py-5 d-flex align-items-center"
+  >
+    <div class="container">
+      <h1 class="display-4">We Make You Look Brand New</h1>
+      <p class="lead">Your hair, your style, our expertise.</p>
+      <button class="btn btn-warning btn-lg mt-3">Make an Appointment</button>
+    </div>
+  </section>
+
+  <!-- ABOUT / 2 BOXES SECTION -->
+
+  <section class="barber-section">
+    <div class="container">
+      <!-- Partea 1: Imagine stânga, text + servicii (2x2) în dreapta -->
+      <div class="top-row">
+        <div class="left-image">
+          <!-- Înlocuiește cu imaginea ta -->
+          <img src="assets/image2.jpg" alt="Barber Image" />
+        </div>
+        <div class="right-content">
+          <h2>From Classic Tapers to Modern Fades</h2>
+          <div class="services-grid">
+            <div class="service-item">
+              <img src="assets/icon.png" alt="" />
+              <h4>Haircuts &amp; Hairstyling</h4>
+              <p>Descriere scurtă a serviciului (tunsoare, styling etc.).</p>
+            </div>
+            <div class="service-item">
+              <img src="assets/icon1.png" alt="" />
+              <h4>Men's Coloring Services</h4>
+              <p>Descriere scurtă (vopsit, nuanțare, întreținere culori).</p>
+            </div>
+            <div class="service-item">
+              <img src="assets/icon2.png" alt="" />
+              <h4>Hot Towel Straight</h4>
+              <p>Descriere scurtă (ras cu prosop fierbinte, relaxare etc.).</p>
+            </div>
+            <div class="service-item">
+              <img src="assets/icon3.png" alt="" />
+              <h4>Beard Trims &amp; Grooming</h4>
+              <p>Descriere scurtă (aranjat, contur, îngrijit barbă etc.).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partea 2: Text stânga, imagine mijloc, statistici dreapta -->
+      <div class="bottom-row">
+        <div class="left-text">
+          <h2>Curate Your Quintessential Look</h2>
+          <p>
+            O scurtă descriere despre experiența unică pe care o oferiți
+            clienților și importanța unui look personalizat.
+          </p>
+          <button class="btn btn-warning btn-lg mt-3">
+            Book an Appointment
+          </button>
+        </div>
+        <div class="center-image">
+          <!-- Înlocuiește cu imaginea ta -->
+          <img src="assets/image5.jpg" alt="Center Image" />
+        </div>
+        <div class="right-stats">
+          <div class="stat-item">
+            <h3>11+</h3>
+            <p>Years of Combined Barbering Expertise</p>
+          </div>
+          <div class="stat-item">
+            <h3>6+</h3>
+            <p>Specialty Barbers Who Have Perfected Their Craft</p>
+          </div>
+          <div class="stat-item">
+            <h3>4K</h3>
+            <p>Signature Looks Crafted</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section
+    class="subhome-section container-fluid d-flex justify-content-center align-items-center"
+  >
+    <div class="text-center">
+      <!-- Poți folosi <h2> sau <p>, după preferință -->
+      <h2 class="text-gold">• Haircut • Hairstyle • Coloring • Trimming •</h2>
+    </div>
+  </section>
+
+  <!-- PRICING / TABLE SECTION -->
+  <section class="pricing-section container py-5 text-center">
+    <div class="row mb-4 border-bottom">
+      <div class="col-4">
+        <h2 class="category text-essentials">Essentials</h2>
+      </div>
+      <div class="col-4">
+        <h2 class="category text-signature">Signature</h2>
+      </div>
+      <div class="col-4">
+        <h2 class="category text-connoisseur">Connoisseur</h2>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Essentials Column -->
+      <div class="col-md-4 text-start">
+        <h2 class="d-md-none text-success mb-3">Essentials</h2>
+        <div
+          *ngFor="let service of (services$ | async | filterBy:'type':'Essentials')"
+          class="pricing-item mb-4 border-bottom"
+        >
+          <div class="d-flex justify-content-between fw-bold">
+            <span class="service-name">{{ service.name }}</span>
+            <span class="price">${{ service.price }}</span>
+          </div>
+          <p class="small mb-0">{{ service.description }}</p>
+        </div>
+      </div>
+    
+      <!-- Signature Column -->
+      <div class="col-md-4 text-start">
+        <h2 class="d-md-none text-muted mb-3">Signature</h2>
+        <div
+          *ngFor="let service of (services$ | async | filterBy:'type':'Signature')"
+          class="pricing-item mb-4 border-bottom"
+        >
+          <div class="d-flex justify-content-between fw-bold">
+            <span class="service-name">{{ service.name }}</span>
+            <span class="price">${{ service.price }}</span>
+          </div>
+          <p class="small mb-0">{{ service.description }}</p>
+        </div>
+      </div>
+    
+      <!-- Connoisseur Column -->
+      <div class="col-md-4 text-start">
+        <h2 class="d-md-none text-muted mb-3">Connoisseur</h2>
+        <div
+          *ngFor="let service of (services$ | async | filterBy:'type':'Connoisseur')"
+          class="pricing-item mb-4 border-bottom"
+        >
+          <div class="d-flex justify-content-between fw-bold">
+            <span class="service-name">{{ service.name }}</span>
+            <span class="price">${{ service.price }}</span>
+          </div>
+          <p class="small mb-0">{{ service.description }}</p>
+        </div>
+      </div>
+    </div>
+    
+
+   
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section d-flex justify-content-center align-items-center">
+    <img src="/assets/imageChair2.jpg" alt="" />
+  </section>
+
+  <!-- FOOTER -->
+  
+</div>

@@ -1,0 +1,126 @@
+$carousel-width: 100%;
+$carousel-max-width: 800px;
+$carousel-button-size: 40px;
+$carousel-button-bg: rgba(0, 0, 0, 0.5);
+$carousel-button-color: white;
+$carousel-button-hover-bg: rgba(0, 0, 0, 0.8);
+$carousel-border-radius: 8px;
+
+// Stiluri pentru containerul caruselului
+.carousel-container {
+  position: relative;
+  width: $carousel-width;
+//   height: 50vh;
+//   max-width: $carousel-max-width;
+//   margin: 0 auto;
+  overflow: hidden;
+//   border-radius: $carousel-border-radius;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+  .carousel-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: calc(100vh - 84.6px);
+
+    .slide-image {
+      width: 100%;
+      height: 100%;
+      filter: grayscale(100%);
+    //   border-radius: $carousel-border-radius;
+    }
+
+    .text-overlay {
+        position: absolute;
+        top: 35%;
+        left: 15%;
+        transform: translateY(-50%);
+        color: white;
+        // padding: 20px;
+        text-align: left;
+        border-radius: 8px;
+  
+        .moto {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-right: 50%;
+        }
+  
+        .address {
+          font-size: 0.9rem;
+          margin-bottom: 10px;
+          font-weight: 500;
+        }
+  
+        .phone {
+          font-size: 1.7rem;
+        }
+        .phone:hover {
+            transition: 0.4s;
+            color: #BBA53D;
+        }
+
+      }
+
+  }
+
+  // Butoanele de navigare
+  .carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: $carousel-button-bg;
+    color: $carousel-button-color;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 18px;
+    width: $carousel-button-size;
+    height: $carousel-button-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: $carousel-button-hover-bg;
+    }
+
+    // Poziționarea butoanelor
+    &.prev {
+      left: 10px;
+    }
+
+    &.next {
+      right: 10px;
+    }
+  }
+}
+
+// Media queries pentru dispozitive mobile
+@media (max-width: 768px) {
+    .carousel-container {
+      height: 50vh; // Redu înălțimea pentru ecrane mai mici
+  
+      .carousel-button {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+      }
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .carousel-container {
+      height: 40vh; // Redu înălțimea și mai mult pentru telefoane mobile
+  
+      .carousel-button {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+      }
+    }
+  }

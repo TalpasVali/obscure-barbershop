@@ -1,0 +1,27 @@
+@import "variables";
+
+@each $size, $value in $spacing-sizes {
+    .m-#{$size} {
+      margin: $value;
+    }
+    .mt-#{$size} {
+      margin-top: $value;
+    }
+    .mb-#{$size} {
+      margin-bottom: $value;
+    }
+    .ml-#{$size} {
+      margin-left: $value;
+    }
+    .mr-#{$size} {
+      margin-right: $value;
+    }
+    .mx-#{$size} {
+      margin-left: $value;
+      margin-right: $value;
+    }
+    .my-#{$size} {
+      margin-top: $value;
+      margin-bottom: $value;
+    }
+  }

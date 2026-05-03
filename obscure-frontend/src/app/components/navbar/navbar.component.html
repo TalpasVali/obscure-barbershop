@@ -1,0 +1,66 @@
+<nav class="navbar">
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo">
+      <!-- Înlocuiește src cu calea către logo-ul tău -->
+      <img src="assets/brand_logo1.png" alt="Logo" />
+    </div>
+
+    <!-- Meniul de navigație -->
+    <ul class="nav-links">
+      <li><a routerLink="/home">HOME</a></li>
+      <li><a routerLink="/about">ABOUT</a></li>
+      <li class="nav-item dropdown">
+        <a
+          class="nav-link dropdown-toggle"
+          href="#"
+          id="servicesDropdown"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          SERVICES
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+          <li>
+            <a class="dropdown-item" routerLink="/appointment">Appointment</a>
+          </li>
+          <li>
+            <a class="dropdown-item" routerLink="/masters">Our Masters</a>
+          </li>
+          <li><a class="dropdown-item" routerLink="/gallery">Gallery</a></li>
+        </ul>
+      </li>
+
+      <li><a routerLink="/contact">CONTACTS</a></li>
+    </ul>
+
+    <ul class="nav-links">
+      <li class="nav-item dropdown" *ngIf="user$ | async as user">
+        <a
+          class="nav-link dropdown-toggle"
+          
+          id="profileDropdown"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+        Hello, {{ user.name | titlecase }} <i class="fa fa-user"></i>
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="profileDropdown">
+          <li><a class="dropdown-item" routerLink="/user-details">Profile</a></li>
+          <li><a class="dropdown-item" style="cursor: pointer;" (click)="logout()">Logout</a></li>
+        </ul>
+      </li>
+      <li *ngIf="!(user$ | async)"><a routerLink="/login">LOGIN</a></li>
+    </ul>
+
+    
+
+    <!-- <div class="phone" *ngIf="user$ | async as user">
+      <a routerLink="/user-details"
+        >Hello, {{ user.username | titlecase }} <i class="fa fa-user"></i
+      ></a>
+    </div> -->
+  </div>
+</nav>

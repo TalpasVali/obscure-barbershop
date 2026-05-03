@@ -1,0 +1,44 @@
+<div class="card" *ngIf="chartData$ | async as chartData">
+  <div class="card-body">
+    <div class="row align-items-start justify-content-between">
+      <div class="col-md-8">
+        <h5 class="card-title">Revenue evolution ({{ periodLabel }})</h5>
+        <p class="card-subtitle text-muted mb-4">
+          Revenue trend
+        </p>
+      </div>
+
+      <div class="col-md-auto d-flex justify-content-end align-items-start">
+        <select
+          class="form-select me-2"
+          [(ngModel)]="period"
+          (ngModelChange)="onPeriodChange($event)"
+        >
+          <option *ngFor="let o of periods" [value]="o.value">
+            {{ o.label }}
+          </option>
+        </select>
+
+        <ng-container *ngIf="period === 'custom'">
+          <input
+            type="date"
+            class="form-control me-2"
+            [(ngModel)]="startDate"
+          />
+          <input type="date" class="form-control me-2" [(ngModel)]="endDate" />
+          <button class="btn btn-primary" (click)="onCustomApply()">
+            Apply
+          </button>
+        </ng-container>
+      </div>
+    </div>
+
+    <app-dynamic-chart
+      [chartData]="chartData"
+      [chartType]="'line'"
+      xAxisLabel="Time"
+      yAxisLabel="Revenue ($)"
+      chartLabel="Revenue ($)"
+    ></app-dynamic-chart>
+  </div>
+</div>

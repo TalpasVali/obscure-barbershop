@@ -1,0 +1,39 @@
+// Dimensiuni
+$spacing-unit: 0.25rem; // 4px
+$spacing-sizes: (
+  1: $spacing-unit * 1,  // 4px
+  2: $spacing-unit * 2,  // 8px
+  3: $spacing-unit * 3,  // 12px
+  4: $spacing-unit * 4,  // 16px
+  5: $spacing-unit * 5,  // 20px
+  6: $spacing-unit * 6,  // 24px
+  7: $spacing-unit * 7,  // 28px
+  8: $spacing-unit * 8,  // 32px
+);
+
+// Direcții flex
+$flex-directions: (
+  row: row,
+  column: column,
+  row-reverse: row-reverse,
+  column-reverse: column-reverse,
+);
+
+// Alinieri principale (justify-content)
+$justify-alignments: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  between: space-between,
+  around: space-around,
+  evenly: space-evenly,
+);
+
+// Alinieri secundare (align-items și align-content)
+$cross-alignments: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  stretch: stretch,
+  baseline: baseline,
+);

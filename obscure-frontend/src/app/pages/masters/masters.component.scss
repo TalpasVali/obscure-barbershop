@@ -1,0 +1,185 @@
+.masters-container {
+  font-family: "limelight", "DM sans";
+  background-color: #363640;
+
+  .masters-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("/assets/image122.jpg");
+    background-size: cover;
+    background-position: bottom;
+    min-height: 60vh;
+    text-align: center;
+
+    h1 {
+      position: absolute;
+      left: 300px;
+      bottom: 45%;
+      font-size: 3rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .icon {
+      position: absolute;
+      bottom: 30%;
+      opacity: 0;
+      transform: translateX(-50px);
+      animation: slideInLeft 1s forwards;
+      animation-delay: 0.5s;
+      width: 200px;
+      height: 200px;
+      margin-top: 1rem;
+    }
+
+    @keyframes slideInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+
+
+
+  .card {
+    border: 2px solid transparent;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+    background-color: transparent;
+  
+    .card-body {
+      // Rolul (p.small)
+      p.small {
+        color: white;
+        transform: translateY(0);
+        opacity: 1;
+        transition: transform 0.5s linear, opacity 0.5s linear;
+      }
+  
+      // Numele (h6)
+      h6 {
+        font-size: 1.5rem;
+        color: gold;
+        transform: translateY(0);
+        opacity: 1;
+        transition: transform 0.5s linear, opacity 0.5s linear;
+      }
+  
+      // Rating
+      .review {
+        font-size: 1rem;
+        color: white;
+        transition: transform 0.5s linear, opacity 0.5s linear;
+  
+        span {
+          color: gold;
+        }
+      }
+  
+      // Iconițele de social media (inițial ascunse prin transform & opacity)
+      .social-icons > i {
+        transform: translateY(20px);
+        opacity: 0;
+        font-size: 1.5rem;
+        transition: transform 0.5s linear, opacity 0.5s linear;
+      }
+    }
+  
+    // Efectul la hover
+    &:hover {
+      background-color: #bba53d;
+      transform: scale(1.05);
+      transition: transform 0.5s ease-in-out;
+  
+      .card-body {
+        h6 {
+          color: white;
+        }
+        // Mutăm și ascundem rolul și numele în sus
+        p.small {
+          transform: translateY(-25px);
+          opacity: 0;
+        }
+  
+        h6, .review {
+          transform: translateY(-25px);
+        }
+  
+        // Afișăm iconițele de jos în sus
+        .social-icons > i {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    }
+
+
+
+
+  // .card {
+  //   border: 2px solid transparent;
+  //   transition: transform 0.3s, border-color 0.3s;
+  //   cursor: pointer;
+  //   background-color: white;
+
+  //   .card-body {
+  //     p {
+  //       font-size: 0.8rem;
+  //     }
+  //     h6 {
+  //       font-size: 2rem;
+  //     }
+  //     .social-icons > i {
+  //       display: none;
+  //       font-size: 1.5rem;
+  //     }
+  //   }
+
+  //   &:hover {
+  //     background-color: #bba53d;
+  //     .card-body {
+  //       p {
+  //         color: black;
+  //       }
+  //       h6 {
+  //         color: white;
+  //         translate: 0 -10px;
+  //         transition: translate 1s linear;
+  //       }
+
+  //       .small {
+  //         display: none;
+  //       }
+
+  //       .social-icons > i {
+  //         translate: 0 -10px;
+  //         transition: translate 1s linear;
+  //         display: block;
+  //         font-size: 1.5rem;
+  //       }
+  //     }
+  //   }
+
+  //   .card-body {
+  //     h6 {
+  //       color: #bba53d;
+  //     }
+
+  //     .review {
+  //       font-size: 2rem;
+
+  //       p {
+  //         color: black;
+  //       }
+  //       span {
+  //         color: gold;
+  //       }
+  //     }
+  //   }
+
+    &.selected {
+      border-color: gold;
+      transform: scale(1.05);
+    }
+  }
+}

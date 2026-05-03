@@ -1,0 +1,115 @@
+<div class="admin-dashboard-header mb-5" *ngIf="revenue$ | async as revenue">
+  <div class="row">
+    <h4 class="fw-bold mb-0 col-md-8">Admin Dashboard</h4>
+ 
+    <div class="d-flex align-items-center col-md-4 justify-content-end">
+      <select class="form-select me-2"
+              [(ngModel)]="period"
+              (ngModelChange)="onPeriodChange($event)">
+        <option *ngFor="let o of periods" [value]="o.value">
+          {{ o.label }}
+        </option>
+      </select>
+  
+      <!-- date pickers pentru custom -->
+      <ng-container *ngIf="period === 'custom'">
+        <input type="date" class="form-control me-2"
+               [(ngModel)]="startDate" />
+        <input type="date" class="form-control me-2"
+               [(ngModel)]="endDate" />
+        <button class="btn btn-primary" (click)="onCustomApply()">
+          Apply
+        </button>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="row g-4 my-4">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="card-subtitle text-muted">Revenue ({{ periodLabel }})</h6>
+            <i class="bi bi-currency-dollar text-muted"></i>
+          </div>
+          <h3 class="card-title mb-2">{{ revenue.totalRevenue | currency }}</h3>
+          <ng-container *ngIf="revenue as rev">
+            <div
+              [ngClass]="{
+                'text-success small': rev.revenueChangePct! > 0,
+                'text-danger small': rev.revenueChangePct! <= 0
+              }"
+            >
+              <i
+                class="fa-solid"
+                [ngClass]="{
+                  'fa-arrow-trend-up': (rev.revenueChangePct ?? 0) > 0,
+                  'fa-arrow-trend-down': (rev.revenueChangePct ?? 0) <= 0
+                }"
+              ></i>
+              {{ rev.revenueChangePct | number : "1.1-1" }}% compared to last{{ periodLabel.slice(4).toLowerCase() }}
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="card-subtitle text-muted">Total Appointment</h6>
+            <i class="bi bi-graph-up text-muted"></i>
+          </div>
+          <h3 class="card-title mb-2">{{ revenue.totalAppointments }}</h3>
+          <ng-container *ngIf="revenue as rev">
+            <div
+              [ngClass]="{
+                'text-success small': rev.appointmentsChangePct! > 0,
+                'text-danger small': rev.appointmentsChangePct! <= 0
+              }"
+            >
+              <i
+                class="fa-solid"
+                [ngClass]="{
+                  'fa-arrow-trend-up': (rev.appointmentsChangePct ?? 0) > 0,
+                  'fa-arrow-trend-down': (rev.appointmentsChangePct ?? 0) <= 0
+                }"
+              ></i>
+              {{ rev.appointmentsChangePct | number : "1.1-1" }}% compared to last{{ periodLabel.slice(4).toLowerCase() }}
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="card-subtitle text-muted">Avarage Revenue/Appointment</h6>
+            <i class="bi bi-graph-up text-muted"></i>
+          </div>
+          <h3 class="card-title mb-2">{{revenue.avgRevenuePerAppointment | currency}}</h3>
+          <ng-container *ngIf="revenue as rev">
+            <div
+              [ngClass]="{
+                'text-success small': rev.avgRevenueChangePct! > 0,
+                'text-danger small': rev.avgRevenueChangePct! <= 0
+              }"
+            >
+              <i
+                class="fa-solid"
+                [ngClass]="{
+                  'fa-arrow-trend-up': (rev.avgRevenueChangePct ?? 0) > 0,
+                  'fa-arrow-trend-down': (rev.avgRevenueChangePct ?? 0) <= 0
+                }"
+              ></i>
+              {{ rev.avgRevenueChangePct | number : "1.1-1" }}% compared to last{{ periodLabel.slice(4).toLowerCase() }}
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

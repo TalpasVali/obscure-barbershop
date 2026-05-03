@@ -1,0 +1,70 @@
+.top-services {
+    border: none;
+    border-radius: .5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+
+    .stats-card {
+      &.podium-card {
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+        // iconița poziționată sus-dreapta
+        .top-icon {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          font-size: 1.2rem;
+          color: #6c757d;
+        }
+    
+        // culori specifice pentru gold, silver, bronze
+        .top-icon.gold {
+          color: #ffc107;
+        } // locul 1
+        .top-icon.silver {
+          color: #adb5bd;
+        } // locul 2
+        .top-icon.bronze {
+          color: #cd7f32;
+        } // locul 3
+    
+        // primul loc
+        &.place-1 {
+          transform: translateY(-10px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          border: 2px solid #ffc107;
+        }
+        // al doilea loc
+        &.place-2 {
+          transform: translateY(-5px);
+          border: 2px solid #adb5bd;
+        }
+        // al treilea loc
+        &.place-3 {
+          border: 2px solid #cd7f32;
+        }
+    
+        .stat-value {
+            font-size: 1.4rem;
+          }
+    
+        .card-title {
+            color: #0d6efd
+        }
+
+        .stat-subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+
+            span {
+                font-size: 0.9rem;
+                color: #6c757d;
+            }
+        }
+       
+      }
+      
+    }
+}
+
+

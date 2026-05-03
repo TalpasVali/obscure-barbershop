@@ -1,0 +1,21 @@
+<div class="login-wrapper">
+    <div class="form-container"> 
+      <p class="title">Login</p>
+      <form class="form" [formGroup]="loginForm">
+        <div class="input-group">
+          <label for="username">Email</label>
+          <input type="text" name="username" id="username" placeholder="">
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input formControlName="password" type="password" name="password" id="password" placeholder="">
+        </div>
+        <button class="sign mt-3" (click)="onLogin()">Sign in</button>
+      </form>
+
+      <p class="signup pt-4">Don't have an account?
+        <a routerLink="/register">Sign up</a>
+      </p>
+    </div>
+  </div>
+  

@@ -1,0 +1,14 @@
+<div class="p-3">
+  <h5 class="modal-title">Image Details</h5>
+  <hr />
+  <div class="text-center mb-3">
+    <img [src]="data.url" [alt]="data.service" class="img-fluid" style="max-height: 300px; object-fit: contain;" />
+  </div>
+  <div *ngIf="barber$ | async as barber" class="mb-2"><strong>Barber:</strong> {{ barber.name }}</div>
+  <div *ngIf="service$ | async as service" class="mb-2"><strong>Service:</strong> {{ service.name }}</div>
+  <div class="mb-2"><strong>Tags:</strong> {{ data.tags }}</div>
+  <hr />
+  <div class="d-flex justify-content-end">
+    <button class="btn btn-secondary" (click)="close()">Close</button>
+  </div>
+</div>

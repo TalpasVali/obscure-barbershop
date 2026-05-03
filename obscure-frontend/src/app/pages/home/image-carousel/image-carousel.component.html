@@ -1,0 +1,19 @@
+<div class="carousel-container">
+    <div class="carousel-slide">
+      <img
+        [src]="slides[currentSlide].image"
+        alt="Slide {{ currentSlide + 1 }}"
+        class="slide-image"
+      />
+      <div class="text-overlay">
+        <h1 class="moto">We will keep you an impeccable look</h1>
+        <p class="address">Strada Exemplu, Nr. 123, Orașul Tău</p>
+        <p class="phone">
+            <mat-icon>phone</mat-icon>
+            Telefon: +40 123 456 789
+        </p>
+      </div>
+    </div>
+    <button class="carousel-button prev" (click)="previousSlide()">&#10094;</button>
+    <button class="carousel-button next" (click)="nextSlide()">&#10095;</button>
+</div>

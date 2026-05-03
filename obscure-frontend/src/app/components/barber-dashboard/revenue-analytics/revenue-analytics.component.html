@@ -1,0 +1,19 @@
+<ng-container *ngIf="revenueChartData$ | async as chartData">
+    <!-- butoane de week si month -->
+     <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="mb-0">Revenue Analytics</h6>
+        <div>
+            <button (click)="changeGranularity('week')" [ngClass]="{ 'active': buttonLabel === 'week' }" class="btn btn-outline-primary btn-sm me-2">Week</button>
+            <button (click)="changeGranularity('month')" [ngClass]="{ 'active': buttonLabel === 'month' }" class="btn btn-outline-primary btn-sm">Month</button>
+        </div>
+        
+     </div>
+    
+    <app-dynamic-chart
+      [chartType]="'bar'"
+      [chartData]="chartData"
+      xAxisLabel="Date"
+      yAxisLabel="Revenue ($)"
+      chartLabel="Revenue $">
+    </app-dynamic-chart>
+  </ng-container>
